@@ -1,0 +1,94 @@
+/* --- General Styles --- */
+body {
+    background-color: #1a1a1d;
+    color: #f0f0f0;
+    font-family: 'Roboto Mono', monospace;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+}
+
+/* --- The Main Container --- */
+.copy-container {
+    display: flex;
+    align-items: center;
+    background-color: #2c2c34;
+    padding: 10px 15px;
+    border-radius: 8px;
+    border: 1px solid #444;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+#text-to-copy {
+    font-size: 1rem;
+    color: #c9c9d1;
+    margin-right: 20px;
+    user-select: all; /* Allows users to manually select the text too */
+}
+
+/* --- The Copy Button --- */
+.copy-button {
+    background-color: #40404c;
+    border: 1px solid #555;
+    border-radius: 6px;
+    padding: 8px;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative; /* Needed for the tooltip */
+    transition: background-color 0.2s ease;
+}
+
+.copy-button:hover {
+    background-color: #50505c;
+}
+
+/* --- Icons --- */
+.copy-button svg {
+    color: #f0f0f0;
+}
+
+/* Hide the checkmark icon by default */
+.icon-check {
+    display: none;
+}
+
+/* --- Tooltip for Feedback --- */
+.tooltip-text {
+    position: absolute;
+    bottom: 125%; /* Position above the button */
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: #28a745; /* Green success color */
+    color: white;
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    white-space: nowrap; /* Prevent text from wrapping */
+    
+    /* Hidden by default */
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+/* --- "Copied" State Styling (controlled by JavaScript) --- */
+
+/* When the button has the .copied class, show the tooltip */
+.copy-button.copied .tooltip-text {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* When copied, hide the copy icon and show the checkmark icon */
+.copy-button.copied .icon-copy {
+    display: none;
+}
+.copy-button.copied .icon-check {
+    display: block;
+    color: #28a745; /* Green success color */
+}
